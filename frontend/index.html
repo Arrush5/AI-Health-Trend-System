@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Wellness Enterprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;"></div>
+    
+    <div id="login-screen" class="screen active">
+        <div class="login-card">
+            <h2>Staff Portal</h2>
+            <p>Secure Caregiver Login</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Carer ID</label>
+                    <input type="text" id="login-id" placeholder="CARER-ID" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Authenticate</button>
+                <button type="button" id="go-to-register" class="btn-secondary" style="margin-top: 10px; width: 100%;">Create New Account</button>
+                <div id="login-error" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-screen" class="screen hidden">
+        <div class="login-card">
+            <h2>Register Staff</h2>
+            <p>Create a new caregiver account</p>
+            
+            <form id="register-form">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" placeholder="Name of the Carer" required>
+                </div>
+                <div class="input-group">
+                    <label>Carer ID</label>
+                    <input type="text" id="reg-id" placeholder="CARER-ID" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <div class="input-group">
+                    <label>Assigned Residents (Comma separated)</label>
+                    <input type="text" id="reg-residents" placeholder="RES-ID, RES-ID">
+                </div>
+                
+                <button type="submit" class="btn-primary">Create Account</button>
+                <button type="button" id="go-to-login" class="btn-secondary" style="margin-top: 10px; width: 100%;">Back to Login</button>
+                
+                <div id="register-message" class="error-message" style="margin-top: 15px;"></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-screen" class="screen hidden">
+        
+        <nav class="top-nav">
+            <h1 class="logo">Health<span>Trend</span></h1>
+            <div class="user-profile">
+                <span id="display-carer-name">Logged in as: ...</span>
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+            </div>
+        </nav>
+
+        <div class="app-container">
+            <aside class="sidebar">
+                <button class="tab-btn active" data-target="tab-dashboard">Dashboard</button>
+                <button class="tab-btn" data-target="tab-record">Record Shift Log</button>
+                <button class="tab-btn" data-target="tab-history">View Log History</button>
+                <button class="tab-btn" data-target="tab-reports">AI Reports</button>
+                <button class="tab-btn" data-target="tab-saved-reports">Saved Reports Archive</button>
+                <button class="tab-btn" data-target="tab-add-resident">Register Resident</button>
+            </aside>
+
+            <main class="content-area">
+                
+                <section id="tab-dashboard" class="tab-content active">
+                    <h2>My Assigned Residents</h2>
+                    <p>High-level overview of your current shift caseload.</p>
+                    <div id="dashboard-table-container">
+                        </div>
+                </section>
+
+                <section id="tab-record" class="tab-content hidden">
+                    <h2>Record Daily Shift</h2>
+                    <div class="form-card">
+                        <form id="log-form">
+                            <div class="input-group">
+                                <label>Select Resident</label>
+                                <select id="log-resident" required></select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Shift Time</label>
+                                    <select id="log-shift" required>
+                                        <option value="Morning">Morning</option>
+                                        <option value="Afternoon">Afternoon</option>
+                                        <option value="Evening">Evening</option>
+                                        <option value="Night">Night</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Fluid Intake (ml)</label>
+                                    <input type="number" id="log-fluid" min="0" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Appetite</label>
+                                    <select id="log-appetite">
+                                        <option value="Good">Good</option>
+                                        <option value="Fair">Fair</option>
+                                        <option value="Poor">Poor</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Mood</label>
+                                    <select id="log-mood">
+                                        <option value="Cheerful">Cheerful</option>
+                                        <option value="Neutral" selected>Neutral</option>
+                                        <option value="Anxious">Anxious</option>
+                                        <option value="Withdrawn">Withdrawn</option>
+                                        <option value="Irritable">Irritable</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Behavior Flags (Hold Ctrl/Cmd to select multiple)</label>
+                                <select id="log-flags" multiple style="height: 100px;">
+                                    <option value="Fatigued">Fatigued</option>
+                                    <option value="Confused">Confused</option>
+                                    <option value="Refused Medication">Refused Medication</option>
+                                    <option value="Wandering">Wandering</option>
+                                    <option value="Highly Sociable">Highly Sociable</option>
+                                    <option value="Refused Activities">Refused Activities</option>
+                                </select>
+                            </div>
+                            <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color);">
+                                <h4 style="margin-bottom: 15px; color: var(--primary-color);">Social Wellbeing (If anything to be mentioned for the Shift)</h4>
+                                <div class="form-row">
+                                    <div class="input-group">
+                                        <label>Activity Type</label>
+                                        <select id="log-activity">
+                                            <option value="None">None / Routine Care</option>
+                                            <option value="Group Activity">Group Activity</option>
+                                            <option value="Family Visit">Family Visit</option>
+                                            <option value="1-on-1 Time">1-on-1 Time</option>
+                                            <option value="Stayed in Room">Stayed in Room</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Engagement Level</label>
+                                        <select id="log-engagement">
+                                            <option value="N/A">N/A</option>
+                                            <option value="Highly Engaged">Highly Engaged</option>
+                                            <option value="Passive Observer">Passive Observer</option>
+                                            <option value="Refused to Participate">Refused to Participate</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Shift Narrative / Social Notes</label>
+                                <textarea id="log-notes" rows="6" placeholder="Describe their social interactions, visitors, or any concerns today..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Save / Edit Log</button>
+                            <div id="log-message" style="margin-top: 15px; font-weight: 500;"></div>
+                        </form>
+                    </div>
+                </section>
+                <section id="tab-history" class="tab-content hidden">
+                    <h2>Shift Log History</h2>
+                    <p>View the raw, submitted shift records in a tabulated format.</p>
+                    
+                    <div class="form-card">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Select Resident</label>
+                                <select id="history-resident"></select>
+                            </div>
+                            <div class="input-group">
+                                <label>Timeframe</label>
+                                <select id="history-type">
+                                    <option value="daily">Single Day</option>
+                                    <option value="weekly" selected>7-Day History</option>
+                                    <option value="all">Entire History</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Target Date (Up to)</label>
+                            <input type="date" id="history-date" required>
+                        </div>
+                        
+                        <div style="display: flex; gap: 15px;">
+                            <button id="fetch-history-btn" class="btn-primary" style="flex: 1;">Load Table</button>
+                            <button id="export-csv-btn" class="btn-secondary hidden" style="flex: 1; border-color: var(--success-color); color: var(--success-color);">📥 Export to CSV</button>
+                        </div>
+                    </div>
+                    
+                    <div id="history-output" class="hidden" style="margin-top: 20px; overflow-x: auto;">
+                        </div>
+                </section>
+
+                <section id="tab-add-resident" class="tab-content hidden">
+                    <h2>Register New Resident</h2>
+                    <p>Create a profile to begin tracking their daily shifts.</p>
+                    <div class="form-card">
+                        <form id="add-resident-form">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Resident ID</label>
+                                    <input type="text" id="new-res-id" placeholder="RES-ID" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="new-res-name" placeholder="Name of the Resident" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Age</label>
+                                    <input type="number" id="new-res-age" min="50" max="120" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Baseline Fluid Target (ml)</label>
+                                    <input type="number" id="new-res-fluid" value="1500" required>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Admission Date</label>
+                                <input type="date" id="new-res-date" required>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Register & Assign</button>
+                            <div id="add-res-message" style="margin-top: 15px; font-weight: 500;"></div>
+                        </form>
+                    </div>
+                </section>
+
+                <section id="tab-reports" class="tab-content hidden">
+                    <h2>AI Insights & Reports</h2>
+                    <p>Trigger the AI engine to instantly analyze a resident's clinical and social trends.</p>
+                    
+                    <div class="form-card" style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color);">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Select Resident</label>
+                                <select id="report-resident"></select>
+                            </div>
+                            <div class="input-group">
+                                <label>Report Timeframe</label>
+                                <select id="report-type">
+                                    <option value="daily">Single Day Snapshot</option>
+                                    <option value="weekly" selected>7-Day Weekly Trend</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Target Date</label>
+                            <input type="date" id="report-date" required>
+                        </div>
+                        
+                        <button id="fetch-report-btn" class="btn-primary" style="background-color: #6366f1; border-color: #6366f1; font-weight: bold;">
+                            Generate AI Report
+                        </button>
+                    </div>
+                    
+                    <div id="report-output" class="report-card hidden" style="margin-top: 20px; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid #6366f1;">
+                    </div>
+                </section>
+                <section id="tab-saved-reports" class="tab-content hidden">
+                    <h2>Saved AI Reports Archive</h2>
+                    <p>Review historical 10 PM Batch and On-Demand AI analyses.</p>
+                    
+                    <div class="form-card">
+                        <div class="form-row">
+                            <div class="input-group" style="flex: 2;">
+                                <label>Select Resident</label>
+                                <select id="archive-resident"></select>
+                            </div>
+                            <button id="fetch-archive-btn" class="btn-primary" style="flex: 1; margin-top: 24px;">Load Archive</button>
+                        </div>
+                    </div>
+                    
+                    <div id="archive-output" class="hidden" style="margin-top: 20px;">
+                        </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

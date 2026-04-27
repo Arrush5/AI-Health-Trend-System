@@ -1,0 +1,336 @@
+/* ========================================== */
+/* 1. CSS VARIABLES & RESET                   */
+/* ========================================== */
+:root {
+    --primary-color: #2563eb; /* Medical Blue */
+    --primary-hover: #1d4ed8;
+    --bg-color: #f3f4f6;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border-color: #e5e7eb;
+    --danger-color: #ef4444;
+    --success-color: #10b981;
+    --sidebar-width: 250px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================== */
+/* 2. SPA VISIBILITY CONTROLS                 */
+/* ========================================== */
+.hidden {
+    display: none !important;
+}
+
+.active {
+    display: block; /* Default for tabs */
+}
+
+#login-screen.active {
+    display: flex; /* Special flex rule to center the login card */
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#app-screen.active {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* ========================================== */
+/* 3. LOGIN SCREEN                            */
+/* ========================================== */
+.login-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-card h2 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.login-card p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.error-message {
+    color: var(--danger-color);
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ========================================== */
+/* 4. MAIN NAVIGATION & LAYOUT                */
+/* ========================================== */
+.top-nav {
+    background: var(--card-bg);
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: var(--text-main);
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-weight: 500;
+}
+
+.app-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ========================================== */
+/* 5. SIDEBAR NAVIGATION                      */
+/* ========================================== */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 15px 30px;
+    font-size: 1rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.tab-btn:hover {
+    background: var(--bg-color);
+    color: var(--primary-color);
+}
+
+.tab-btn.active {
+    background: #eff6ff;
+    color: var(--primary-color);
+    border-right: 4px solid var(--primary-color);
+}
+
+/* ========================================== */
+/* 6. MAIN CONTENT AREA                       */
+/* ========================================== */
+.content-area {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.content-area h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.form-card, .report-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    border: 1px solid var(--border-color);
+    max-width: 800px;
+}
+
+/* ========================================== */
+/* 7. FORMS & INPUTS                          */
+/* ========================================== */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .input-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* ========================================== */
+/* 8. BUTTONS                                 */
+/* ========================================== */
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: var(--bg-color);
+    border-color: var(--text-muted);
+}
+
+/* ========================================== */
+/* 9. TABLES (For the Dashboard)              */
+/* ========================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--bg-color);
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* ========================================== */
+/* 10. MARKDOWN REPORT STYLING                */
+/* ========================================== */
+.report-card h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.report-card p {
+    margin-bottom: 15px;
+}
+
+.report-card ul, .report-card ol {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+/* ========================================== */
+/* 11. EHR DATA TABLES                        */
+/* ========================================== */
+.ehr-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.ehr-table th {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.ehr-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+}
+
+.ehr-table tr:hover {
+    background-color: #f8fafc;
+}
+
+.badge-clinical {
+    background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 12px; font-weight: 700; font-size: 0.8rem;
+}
+
+.badge-social {
+    background: #fce7f3; color: #9d174d; padding: 4px 10px; border-radius: 12px; font-weight: 700; font-size: 0.8rem;
+}
